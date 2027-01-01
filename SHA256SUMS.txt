@@ -1,0 +1,4 @@
+5b6ae2bd66e7817ce89a6ed5a4a6843175088620d815cdf9e409adc238775ef1  QuestGorillaGuard-v18.6.5-windows-x64.zip
+6ee799b495205e12d51c43f5bef559f393ba100f1a61bc11ae2beed812cbd42c  QuestGorillaGuard-v18.6.5-with-source.zip
+fade0f15c51669d04e56bd8dce894e8e645136a30bc5c6b50373aed90e69649a  QuestGorillaGuard-v18.6.5-source.zip
+b51885ebabbf999b5a412c853d011cf0f69b8f82cf9dffd53fda88ddd4590af8  BUILD-VERIFICATION.md

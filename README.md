@@ -1,57 +1,34 @@
 # QuestGorillaGuard
-QGG 
-# Quest Checks
 
-Anti-cheat checks for Meta Quest headsets, made with Gorilla Tag in mind. A Windows app runs the check, and a headset app (shown as **Headset Check**) reports from the player’s side.
+Anti-cheat checks for Meta Quest headsets, made with Gorilla Tag in mind. Not affiliated with Meta or Another Axiom.
 
-Not affiliated with Meta or Another Axiom.
+## Download v18.6.5
 
-## Downloads
+[Download the Windows x64 package](https://github.com/chckmakr/QuestGorillaGuard/releases/tag/v18.6.5).
 
-| File | Runs on | What it is |
-|---|---|---|
-| [QuestGorillaGuard.exe](downloads/QuestGorillaGuard.exe) | Windows PC | The checker’s app (version 15) |
-| [QuestChecksOnRoids.apk](downloads/QuestChecksOnRoids.apk) | Quest | The headset app (version 15) |
+Extract the entire ZIP, then open `QuestGorillaGuard.exe`. Keep the supplied `adb/` folder beside the executable. The Windows app embeds the original signed v18.6 Quest APK (version code 22); a separate copy is included for manual installation. Use **Update** in the checker if it reports an older headset app.
 
-Keep both files in the same folder. The PC app looks for the APK under that exact name.
+See [usage and connection instructions](README.txt) and [release changes](V18.6-CHANGES.md). Only check equipment you own or have permission to inspect. A clean result does not prove that someone is not cheating.
 
-## What gets checked
+## Source and build
 
-**Headset app**
-- Cheat tools, value editors, mod loaders, hooking libraries and root managers
-- Sideloaded or modified apps, and mod or script files in shared storage
-- Changed headset settings, such as refresh rate, resolution and performance levels
-- USB and wireless debugging, and apps that can remap buttons
+- [Download the full source archive](QuestGorillaGuard-v18.6.5-source.zip?raw=true). Extract it to read `source/README.txt`, the Windows Rust source in `source/exe/`, and the Quest Java source in `source/apk/`.
+- [Build verification](BUILD-VERIFICATION.md)
+- [Package checksums](SHA256SUMS.txt)
 
-**PC app (needs ADB)**
-- Running programs, including tools attached to the game
-- Other computers or apps controlling the headset
-- Boundary, height offset, button remapping and frame rate problems
-- VPNs and other things that can slow or cut the connection
-- A controller button and height test
+After extracting the source archive, the Windows release is built with Rust 1.99.0 and Visual Studio C++ build tools:
 
-## What the PC app can change
+```powershell
+cd source/exe
+cargo +1.99.0 fetch --locked --target x86_64-pc-windows-msvc
+cargo +1.99.0 test --release --locked --offline -p checks --lib
+cargo +1.99.0 build --release --locked --offline -p quest-checks
+```
 
-While a check is running with ADB, it can put settings back to legal values, apply maximum legal settings, and close third-party apps. It can turn on wireless ADB (port 5555) and turns it off when the check is ended. If the PC app closes unexpectedly, restart the headset.
+The executable is `source/exe/target/release/QuestGorillaGuard.exe`. Distribute it with the verified ADB files from the Windows package. The signed APK in `source/apk/QuestGorillaGuard.apk` is embedded during compilation.
 
-## Privacy
+Rebuilding and signing a changed Quest APK requires its original private signing key. Private keys are not included in this repository.
 
-**Only run a check with someone you trust.**
+## Notices
 
-- The report includes system settings, installed app names, script and mod file names, signs of cheating tools, and the headset’s Wi-Fi address.
-- It goes directly over the same Wi-Fi, or through the public relay `broker.hivemq.com`, encrypted with a key made from the pairing code.
-- The headset app sends nothing until you choose Pair, Send or live view.
-- The PC app saves its logs in Documents and its settings in `AppData\Roaming\HeadsetReceiver`.
-
-## How to use it
-
-1. Open the PC app. It needs `adb.exe` (from SideQuest or Android platform-tools).
-2. Plug in the headset, allow USB debugging, and install the headset app from the PC app.
-3. Type the PC’s pairing code into the headset app and press **Pair with computer**.
-4. Read the results, then press **End check**.
-
-## Limits
-
-A clean result does not prove someone is not cheating. Look yourself for longer sticks or grips, another person playing, and well-hidden cheats.
-
-See [SCAN.md](SCAN.md) for the file review and [SHA256SUMS.txt](SHA256SUMS.txt) to verify downloads.
+See [LICENSE](LICENSE), [third-party notices](LICENSES.txt), and the font license `source/exe/OFL.txt` in the source archive. Google's ADB notices are included in the downloadable package. The previous repository README is preserved [here](README-previous.md).
